@@ -77,3 +77,26 @@ Transportation modes | Shipment transport method: Air, Rail, Road, or Sea.
 Routes | Shipping route taken: Route A, B, or C. Used in shipping cost analysis. 
 
 Raw Material Costs | Cost of raw materials (Rs) for this SKU. Renamed from "Costs" in Power Query. One component of SC.Cost.
+
+# 3. Data Cleaning Checklist 
+Apply the following checks before building any measures or visuals. 
+ 
+# Check | What to Do | Scope 
+
+Check for Duplicate Rows | Apply Table.Distinct() to confirm no SKU row appears more than once. Each row should represent a unique product SKU. | SC 
+
+Check for Null Values | Apply Table.ReplaceErrorValues() on all columns. Confirm no key columns (SKU, Product type, Supplier name) are null. | SC 
+
+Verify Data Types | Price, Revenue generated, Shipping costs, 
+Manufacturing costs, Raw Material Costs, Defect rates: decimal number. Availability, Number of products sold, Stock levels, all lead time columns, Order quantities, Production volumes: whole number. All remaining columns: text. | SC 
+
+Remove Blank Rows | Drop any rows where all values are empty or null. | SC 
+
+Verify Defect rates conversion | Confirm the Divided Column step divided Defect rates by 100. Raw values range from ~0.02 to ~4.94. After dividing, range should be 0.0002 to 0.0494. | SC 
+
+Verify column renames | Confirm three renames in the Renamed Columns step: "Lead time" to "Processing Lead time", "Lead times" to "Refill Lead times", "Costs" to "Raw Material Costs". The Total Lead Time calculated 
+column and all lead time measures depend on these names. | SC 
+
+Verify Customer demographics replacement | Confirm the Replaced Value step changed "Unknown" to "General". No "Unknown" values should remain. | SC 
+
+Fix SummarizeBy on identifier columns | Set SummarizeBy = None on SKU, Product type, Customer demographics, Shipping carriers, Supplier name, Location, Inspection results, Transportation modes, Routes. | SC
