@@ -100,3 +100,14 @@ column and all lead time measures depend on these names. | SC
 Verify Customer demographics replacement | Confirm the Replaced Value step changed "Unknown" to "General". No "Unknown" values should remain. | SC 
 
 Fix SummarizeBy on identifier columns | Set SummarizeBy = None on SKU, Product type, Customer demographics, Shipping carriers, Supplier name, Location, Inspection results, Transportation modes, Routes. | SC
+
+# 4. Model Setup 
+This is a single-table model - there are no relationships to configure. The SC table connects directly to the Key Measures table through DAX expressions only. 
+
+# Step | What to Do 
+
+Verify Key Measures table | Confirm the Key Measures table exists as a DAX calculated table: Key Measures = ROW("Column", BLANK()). Hide the "Column" column. All measures are stored in this table. 
+
+Confirm display folders | Group measures in Key Measures into display folders: Lead Time Measures, Supplier Calculations, Manufacturing Calculations, Shipping Calculations, General Numbers. 
+
+Add Date column for time intelligence | The current dataset has no date column. To enable MoM and QoQ measures in a future version, add a date field to the source CSV or connect an additional date table. Without it, period-over-period comparisons cannot be calculated.
