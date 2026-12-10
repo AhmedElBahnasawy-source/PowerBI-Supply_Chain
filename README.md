@@ -1,2 +1,81 @@
 # PowerBI-Supply_Chain
 Power BI - Problem Statement 
+
+# 1. Project Overview 
+This Power BI project is a supply chain analytics dashboard for a beauty and personal care 
+company operating across five Indian cities. The data covers 100 product SKUs across three 
+product categories - skincare, haircare, and cosmetics - and tracks the complete supply chain 
+from raw material sourcing through manufacturing, shipping, and final sale. 
+
+The dashboard targets supply chain managers, operations teams, and business analysts to answer the following questions: 
+- How much revenue are we generating, and what is our overall profit and profit margin?
+- Which suppliers are the most reliable in terms of delivery time, inspection results, and order volume?
+- Where are the bottlenecks in our manufacturing and processing lead times?
+- How efficient is our inventory management - are we holding the right stock levels relative to demand?
+- Who are our customers and which demographics drive the most revenue and product sales?
+- Which shipping carriers, routes, and transportation modes are the most cost-efficient?
+
+# 2. Data Sources 
+The model is built from one CSV file loaded via Power Query, plus one DAX-calculated measure table. 
+ 
+# Table | One Row Represents 
+SC | One product SKU with its complete supply chain attributes - pricing, sales, inventory, supplier, manufacturing, and shipping data 
+Key Measures | Empty placeholder table - holds all DAX measures (DAX calculated) 
+ 
+SC  (supply_chain_data.csv) 
+100 rows x 24 source columns. Each row represents one unique product SKU. Three columns are 
+renamed in Power Query; one column value is replaced; Defect rates is divided by 100. 
+Column Description 
+SKU Unique product identifier (e.g., SKU0, SKU1). Primary key for each 
+product row. 
+Product type Product category: skincare, haircare, or cosmetics. Main dimension for 
+filtering across all pages. 
+Price Unit selling price in Indian Rupee (Rs). Used in revenue and profitability 
+analysis. 
+Availability Units currently available for sale. Used in inventory analysis alongside 
+Stock levels. 
+Number of products sold Total units sold for this SKU. Drives revenue, demand, and stock 
+turnover calculations. 
+Revenue generated Total revenue (Rs) earned from this SKU. Basis of the Revenue 
+measure. 
+Customer demographics Gender segment: Female, Male, Non-binary. "Unknown" values are 
+replaced with "General" in Power Query. 
+Stock levels Current inventory on hand (units). Used in stock turnover, inventory 
+charts, and refill planning. 
+Refill Lead times Days to replenish stock from the supplier. Renamed from "Lead times" in 
+Power Query. Basis of Avg Refill Lead Time. 
+Order quantities Units ordered from the supplier in the most recent purchase order. 
+Shipping times Days for shipment to arrive after dispatch. One component of Total Lead 
+Time. 
+Shipping carriers Logistics company used: Carrier A, B, or C. Used to compare carrier cost 
+and performance. 
+Shipping costs Total shipping cost (Rs) for this SKU. Basis of Shipping Cost measures. 
+Supplier name 
+Supplier who manufactures or provides this SKU: Supplier 1 through 5. 
+Location 
+City of the supplier or warehouse: Mumbai, Delhi, Kolkata, Chennai, or 
+Bangalore. Used in map visuals. 
+Processing Lead time 
+Days to process and prepare the order before shipping. Renamed from 
+"Lead time" in Power Query. One component of Total Lead Time. 
+Production volumes 
+Total units produced for this SKU in the current production run. 
+Manufacturing lead time 
+Days to manufacture this SKU. One component of Total Lead Time. 
+Manufacturing costs 
+Total manufacturing cost (Rs) for this SKU. Used in Manufacturing Cost / 
+Unit and SC.Cost. 
+Inspection results 
+Quality control outcome: Pass, Fail, or Pending. Used in Supplier 
+Reliability Score. 
+Defect rates 
+Defect rate as a decimal. Raw CSV values range from ~0.02 to ~4.94 
+(percentage form); Power Query divides by 100 to convert to decimal 
+(e.g., 4.94 becomes 0.0494). 
+Transportation modes 
+Shipment transport method: Air, Rail, Road, or Sea. 
+Routes 
+Shipping route taken: Route A, B, or C. Used in shipping cost analysis. 
+Raw Material Costs 
+Cost of raw materials (Rs) for this SKU. Renamed from "Costs" in Power 
+Query. One component of SC.Cost.
